@@ -1,14 +1,12 @@
 ---
-title: "Chia sẻ, đóng góp ý kiến"
-date: 2026-12-01
+title: "Chia sẻ và đóng góp ý kiến"
+date: 2026-11-29
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-> Tại đây bạn có thể tự do đóng góp ý kiến cá nhân về những trải nghiệm khi tham gia chương trình First Cloud AI Journey, giúp team FCAJ cải thiện những vấn đề còn thiếu sót dựa trên các hạng mục sau:
-
-<!-- ### Đánh giá chung
+### Đánh giá chung
 
 **1. Môi trường làm việc**  
 Môi trường làm việc rất thân thiện và cởi mở. Các thành viên trong FCAJ luôn sẵn sàng hỗ trợ khi mình gặp khó khăn, kể cả ngoài giờ làm việc. Không gian làm việc gọn gàng, thoải mái, giúp mình tập trung tốt hơn. Tuy nhiên, mình nghĩ có thể bổ sung thêm một số buổi giao lưu hoặc team bonding để mọi người hiểu nhau hơn.
@@ -31,11 +29,11 @@ Công ty có hỗ trợ phụ cấp thực tập và tạo điều kiện về t
 ---
 
 ### Một số câu hỏi khác
-- Điều bạn **hài lòng nhất** trong thời gian thực tập?
-- Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?
-- Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?
+<br>&emsp;&#8211; Điều bạn **hài lòng nhất** trong thời gian thực tập?
+<br>&emsp;&#8211; Điều bạn nghĩ công ty **cần cải thiện** cho các thực tập sinh sau?
+<br>&emsp;&#8211; Nếu giới thiệu cho bạn bè, bạn có **khuyên họ thực tập ở đây không**? Vì sao?
 
 ### Đề xuất & mong muốn
-- Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?
-- Bạn có muốn tiếp tục chương trình này trong tương lai?
-- Góp ý khác (tự do chia sẻ): -->
+<br>&emsp;&#8211; Bạn có đề xuất gì để cải thiện trải nghiệm trong kỳ thực tập?
+<br>&emsp;&#8211; Bạn có muốn tiếp tục chương trình này trong tương lai?
+<br>&emsp;&#8211; Góp ý khác (tự do chia sẻ):

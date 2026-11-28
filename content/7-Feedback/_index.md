@@ -1,14 +1,12 @@
 ---
 title: "Sharing and Feedback"
-date: 2026-12-01
+date: 2026-11-29
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
-
-<!-- ### Overall Evaluation
+### Overall Evaluation
 
 **1. Working Environment**  
 The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
@@ -31,11 +29,11 @@ The company provides an internship allowance and offers flexible working hours w
 ---
 
 ### Additional Questions
-- What did you find **most satisfying** during your internship?
-- What do you think the company **should improve** for future interns?
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?
+<br>&emsp;&#8211; What did you find **most satisfying** during your internship?
+<br>&emsp;&#8211; What do you think the company **should improve** for future interns?
+<br>&emsp;&#8211; If recommending to a friend, would you **suggest they intern here**? Why or why not?
 
 ### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?
-- Would you like to continue this program in the future?
-- Any other comments (free sharing): -->
+<br>&emsp;&#8211; Do you have any suggestions to improve the internship experience?
+<br>&emsp;&#8211; Would you like to continue this program in the future?
+<br>&emsp;&#8211; Any other comments (free sharing):

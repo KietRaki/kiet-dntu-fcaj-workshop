@@ -14,10 +14,10 @@ pre: " <b> 1.6. </b> "
 ### Các công việc đã làm trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |:---:|---|:---:|:---:|---|
-| 2 | - Thực hành lab **Kiến thức cơ bản về mạng với Amazon VPC**<br>&emsp;+ Tạo VPC.<br>&emsp;+ Tạo Subnet.<br>&emsp;+ Tạo Internet Gateway.<br>&emsp;+ Tạo Route Table.<br>&emsp;+ Tạo Security Group.<br>&emsp;+ Kích hoạt VPC Flow Logs. | 10/08/2026 | 10/08/2026 | [Lab 000003](https://000003.awsstudygroup.com/vi/) |
+| 2 | - Thực hành lab **Kiến thức cơ bản về mạng với Amazon VPC**<br>&emsp;+ Tạo VPC.<br>&emsp;+ Tạo Subnet.<br>&emsp;+ Tạo Internet Gateway.<br>&emsp;+ Tạo Route Table.<br>&emsp;+ Tạo Security Group.<br>&emsp;+ Kích hoạt VPC Flow Logs. | 10/08/2026 | 10/08/2026 | [Lab 000003](https://000003.awsfcaj.com/vi/) |
 | 3 |  | 11/08/2026 | 11/08/2026 |  |
-| 4 | - Thực hành lab **Hosting Website tĩnh với Amazon S3**<br>&emsp;+ Tạo S3 Bucket.<br>&emsp;+ Tải dữ liệu.<br>&emsp;+ Bật tính năng static website.<br>&emsp;+ Cấu hình Block Public Access.<br>&emsp;+ Cấu hình Public Object.<br>&emsp;+ Kiểm tra website. | 12/08/2026 | 12/08/2026 | [Lab 000057](https://000057.awsstudygroup.com/vi/) |
-| 5 | - Thực hành lab **Kiến thức cơ bản về cơ sở dữ liệu với Amazon Relational Database Service (RDS)**<br>&emsp;+ Tạo một VPC.<br>&emsp;+ Tạo Security group.<br>&emsp;+ Tạo DB Subnet Group.<br>&emsp;+ Tạo RDS database instance.<br>&emsp;+ Khởi tạo EC2 instance.<br>&emsp;+ Kết nối EC2 instance thông qua SSH bằng MobaXterm.<br>&emsp;+ Triển khai ứng dụng.<br>&emsp;+ Sao lưu và phục hồi.<br>&emsp;+ Dọn dẹp tài nguyên. | 13/08/2026 | 13/08/2026 | [Lab 000005](https://000005.awsstudygroup.com/vi/) |
+| 4 | - Thực hành lab **Hosting Website tĩnh với Amazon S3**<br>&emsp;+ Tạo S3 Bucket.<br>&emsp;+ Tải dữ liệu.<br>&emsp;+ Bật tính năng static website.<br>&emsp;+ Cấu hình Block Public Access.<br>&emsp;+ Cấu hình Public Object.<br>&emsp;+ Kiểm tra website. | 12/08/2026 | 12/08/2026 | [Lab 000057](https://000057.awsfcaj.com/vi/) |
+| 5 | - Thực hành lab **Kiến thức cơ bản về cơ sở dữ liệu với Amazon Relational Database Service (RDS)**<br>&emsp;+ Tạo một VPC.<br>&emsp;+ Tạo Security group.<br>&emsp;+ Tạo DB Subnet Group.<br>&emsp;+ Tạo RDS database instance.<br>&emsp;+ Khởi tạo EC2 instance.<br>&emsp;+ Kết nối EC2 instance thông qua SSH bằng MobaXterm.<br>&emsp;+ Triển khai ứng dụng.<br>&emsp;+ Sao lưu và phục hồi.<br>&emsp;+ Dọn dẹp tài nguyên. | 13/08/2026 | 13/08/2026 | [Lab 000005](https://000005.awsfcaj.com/vi/) |
 | 6 |  | 14/08/2026 | 14/08/2026 |  |
 
 ### Kết quả đạt được tuần 6:
