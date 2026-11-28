@@ -1,6 +1,6 @@
 ---
 title: "Bản đề xuất"
-date: 2026-11-29
+date: 2026-10-01
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
