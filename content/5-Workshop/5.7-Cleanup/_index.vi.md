@@ -13,7 +13,8 @@ Sau khi hoàn thành dự án RakiBookery, cần xóa toàn bộ tài nguyên AW
 &emsp;&#8211; **Tài khoản:** `987989461846` — region chính: `ap-southeast-1` (Singapore); CloudFront và CloudWatch Dashboard nằm ở `us-east-1`.
 <br>&emsp;&#8211; **Script thực hiện:** `rakibookery-cleanup.sh` — dùng AWS CLI và CloudFormation. **Mặc định chạy thử (dry-run), không xóa gì** cho đến khi truyền `--confirm`.
 
-**Download:** [rakibookery-cleanup.sh](../../../scripts/rakibookery-cleanup.sh)
+**Download:** {{< download "scripts/rakibookery-cleanup.sh" "rakibookery-cleanup.sh" >}}
+<!-- **Download:** [rakibookery-cleanup.sh](https://raw.githubusercontent.com/kietraki/kiet-dntu-fcaj-workshop/main/static/scripts/rakibookery-cleanup.sh) -->
 
 ---
 

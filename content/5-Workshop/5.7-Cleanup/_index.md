@@ -13,7 +13,8 @@ After completing the RakiBookery project, all AWS resources that served only thi
 &emsp;&#8211; **Account:** `987989461846` — primary region: `ap-southeast-1` (Singapore); CloudFront and CloudWatch Dashboard reside in `us-east-1`.
 <br>&emsp;&#8211; **Cleanup script:** `rakibookery-cleanup.sh` — uses AWS CLI and CloudFormation. **Runs in dry-run mode by default and makes no changes** until `--confirm` is passed.
 
-**Download:** [rakibookery-cleanup.sh](../../../scripts/rakibookery-cleanup.sh)
+**Download:** {{< download "scripts/rakibookery-cleanup.sh" "rakibookery-cleanup.sh" >}}
+<!-- **Download:** [rakibookery-cleanup.sh](https://raw.githubusercontent.com/kietraki/kiet-dntu-fcaj-workshop/main/static/scripts/rakibookery-cleanup.sh) -->
 
 ---
 
