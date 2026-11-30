@@ -40,8 +40,8 @@ Em đã có một khoảng thời gian thực tập rất vui và hữu ích t�
 
 Sau Bootcamp FCAJ, em mang về cả kiến thức chuyên môn lẫn kỹ năng mềm: làm việc nhóm, quản lý tiến độ, tìm tài liệu kỹ thuật, trình bày ý tưởng và giải quyết vấn đề. Em cảm thấy tự tin hơn khi nghĩ đến lúc bắt đầu đi làm sau khi tốt nghiệp.
 
-Bạn nào quan tâm đến Cloud Computing, DevOps, Data Analytics, Data Engineering hoặc AI thì em sẵn sàng giới thiệu Bootcamp FCAJ, vì nội dung sát thực tế, môi trường học tập chất lượng và có cộng đồng hỗ trợ tích cực. Đặc biệt, các dịch vụ dữ liệu trên AWS như S3, Glue, Athena, Kinesis và Redshift mà em được thực hành trong chương trình rất hữu ích cho những ai muốn theo đuổi ngành data.
+Bạn nào quan tâm đến DevOps, Data Analytics hay Data Engineering thì em sẵn sàng giới thiệu Bootcamp FCAJ, vì nội dung sát thực tế, môi trường học tập chất lượng và có cộng đồng hỗ trợ tích cực. Đặc biệt, các dịch vụ dữ liệu trên AWS như S3, Glue, Athena, Kinesis và Redshift mà em được thực hành trong chương trình rất hữu ích cho những ai muốn theo đuổi ngành data.
 
-Em xin chân thành cảm ơn các anh chị mentor, Team Admin và Ban tổ chức Bootcamp First Cloud AI Journey vì đã hướng dẫn, hỗ trợ và đồng hành cùng em suốt thời gian thực tập. Nhờ trải nghiệm này, em đã tiến bộ về kiến thức chuyên môn, kỹ năng làm việc và tư duy giải quyết vấn đề.
+Em xin chân thành cảm ơn các anh chị mentor, team admin và Ban tổ chức Bootcamp FCAJ vì đã hướng dẫn, hỗ trợ và đồng hành cùng em suốt thời gian thực tập. Nhờ trải nghiệm này, em đã tiến bộ về kiến thức chuyên môn, kỹ năng làm việc và tư duy giải quyết vấn đề.
 
 Em xin gửi lời cảm ơn riêng đến anh Nguyễn Gia Hưng, Giám đốc Kiến trúc Giải pháp (Head of Solutions Architecture / SA Director) tại AWS Việt Nam. Anh là người xây dựng và dẫn dắt cộng đồng FCAJ, nơi em được học hỏi, phát triển bản thân và tiếp cận nhiều công nghệ mới. Em mới gặp anh một lần, nhưng những định hướng, kinh nghiệm thực tiễn và sự hỗ trợ của anh đã giúp em nhìn rõ hơn những điểm cần cải thiện ở bản thân. Từ đó, mỗi ngày em cố gắng học hỏi và hoàn thiện mình hơn.
