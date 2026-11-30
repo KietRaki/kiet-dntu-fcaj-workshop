@@ -15,10 +15,10 @@ pre: " <b> 1.12. </b> "
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |:---:|---|:---:|:---:|---|
 | 2 |  | 21/09/2026 | 21/09/2026 |  |
-| 3 | - Làm công việc được giao cho dự án - RDS MySQL Provisioning<br>&emsp;+ Tạo DB Subnet Group.<br>&emsp;+ Tạo Security Group cho RDS.<br>&emsp;+ Tạo RDS instance (MySQL).<br>&emsp;+ Import bookstoredb.sql.<br>&emsp;+ Kiểm tra kết nối. | 22/09/2026 | 22/09/2026 |  |
+| 3 | - Làm công việc được giao cho dự án - RDS MySQL Provisioning<br>&emsp;+ Tạo DB Subnet Group.<br>&emsp;+ Tạo Security Group cho RDS.<br>&emsp;+ Tạo RDS instance (MySQL).<br>&emsp;+ Import bookstoredb.sql.<br>&emsp;+ Kiểm tra kết nối. | 22/09/2026 | 22/09/2026 | [Creating an Amazon RDS DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateDBInstance.html)<br>[Working with a DB instance in a VPC](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html)<br>[Importing data to an Amazon RDS for MySQL database](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mysql-importing-data-reduced-downtime.html) |
 | 4 |  | 23/09/2026 | 23/09/2026 |  |
-| 5 | - Chụp lại ảnh minh chứng của quá trình làm RDS MySQL Provisioning do đánh mất ảnh<br>- Làm nội dung báo cáo RDS MySQL Provisioning<br>&emsp;+ Tạo DB Subnet Group.<br>&emsp;+ Tạo Security Group cho RDS.<br>&emsp;+ Tạo RDS instance.<br>&emsp;+ Kiểm tra RDS private. | 24/09/2026 | 24/09/2026 |  |
-| 6 | - Làm công việc được giao cho dự án - S3 Buckets<br>&emsp;+ Tạo và cấu hình 3 bucket: S3 Static Web, S3 Media, S3 Logs.<br>&emsp;+ Cấu hình Encryption, Block Public Access và Versioning cho Media.<br>- Làm nội dung báo cáo RDS MySQL Provisioning<br>&emsp;+ Import database vào RDS. | 25/09/2026 | 25/09/2026 |  |
+| 5 | - Chụp lại ảnh minh chứng của quá trình làm RDS MySQL Provisioning do đánh mất ảnh<br>- Làm nội dung báo cáo RDS MySQL Provisioning<br>&emsp;+ Tạo DB Subnet Group.<br>&emsp;+ Tạo Security Group cho RDS.<br>&emsp;+ Tạo RDS instance.<br>&emsp;+ Kiểm tra RDS private. | 24/09/2026 | 24/09/2026 | [Creating an Amazon RDS DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateDBInstance.html) |
+| 6 | - Làm công việc được giao cho dự án - S3 Buckets<br>&emsp;+ Tạo và cấu hình 3 bucket: S3 Static Web, S3 Media, S3 Logs.<br>&emsp;+ Cấu hình Encryption, Block Public Access và Versioning cho Media.<br>- Làm nội dung báo cáo RDS MySQL Provisioning<br>&emsp;+ Import database vào RDS. | 25/09/2026 | 25/09/2026 | [Getting started with Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/GetStartedWithS3.html) |
 
 ### Kết quả đạt được tuần 12:
 

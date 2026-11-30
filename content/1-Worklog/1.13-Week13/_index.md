@@ -18,7 +18,7 @@ pre: " <b> 1.13. </b> "
 | 3 | - Attend **AWS Cloud and AI Day Hanoi** event | 29/09/2026 | 29/09/2026 |  |
 | 4 |  | 30/09/2026 | 30/09/2026 |  |
 | 5 | - Learn **Introduction to Python** on Codefinity<br>&emsp;+ Getting Started.<br>&emsp;+ Variables and Types.<br>&emsp;+ Conditional Statements.<br>&emsp;+ Other Data types. | 01/10/2026 | 01/10/2026 | [Codefinity](https://codefinity.com/) |
-| 6 | - Attend **Fireside chat with Dr. Werner Vogels** event<br>- Learn **Introduction to Python** on Codefinity<br>&emsp;+ Loops.<br>&emsp;+ Functions. | 02/10/2026 | 02/10/2026 |  |
+| 6 | - Attend **Fireside chat with Dr. Werner Vogels** event<br>- Learn **Introduction to Python** on Codefinity<br>&emsp;+ Loops.<br>&emsp;+ Functions. | 02/10/2026 | 02/10/2026 | [Fireside chat with Dr. Werner Vogels](https://youtu.be/jWjOIfMA9qc)<br>[Codefinity](https://codefinity.com) |
 
 ### Week 13 Achievements:
 

@@ -18,7 +18,7 @@ pre: " <b> 1.13. </b> "
 | 3 | - Tham gia sự kiện **AWS Cloud and AI Day Hanoi** | 29/09/2026 | 29/09/2026 |  |
 | 4 |  | 30/09/2026 | 30/09/2026 |  |
 | 5 | - Học **Introduction to Python** trên Codefinity<br>&emsp;+ Bắt đầu.<br>&emsp;+ Biến và Kiểu dữ liệu.<br>&emsp;+ Câu lệnh điều kiện.<br>&emsp;+ Các kiểu dữ liệu khác. | 01/10/2026 | 01/10/2026 | [Codefinity](https://codefinity.com/) |
-| 6 | - Tham gia sự kiện **Fireside chat with Dr. Werner Vogels**<br>- Học **Introduction to Python** trên Codefinity<br>&emsp;+ Vòng lặp.<br>&emsp;+ Hàm. | 02/10/2026 | 02/10/2026 |  |
+| 6 | - Tham gia sự kiện **Fireside chat with Dr. Werner Vogels**<br>- Học **Introduction to Python** trên Codefinity<br>&emsp;+ Vòng lặp.<br>&emsp;+ Hàm. | 02/10/2026 | 02/10/2026 | [Fireside chat with Dr. Werner Vogels](https://youtu.be/jWjOIfMA9qc)<br>[Codefinity](https://codefinity.com) |
 
 ### Kết quả đạt được tuần 13:
 

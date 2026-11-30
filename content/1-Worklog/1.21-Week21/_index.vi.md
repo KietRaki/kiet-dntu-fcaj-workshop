@@ -8,6 +8,10 @@ pre: " <b> 1.21. </b> "
 
 ### Mục tiêu tuần 21:
 
+* Thực hành xây dựng Data Warehouse phi máy chủ với Amazon Redshift Serverless.
+* Viết blog tổng hợp lab Amazon Redshift.
+* Thực hành bộ nhớ đệm trong bộ nhớ với Amazon ElastiCache (Redis OSS).
+
 ### Các công việc đã làm trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |:---:|---|:---:|:---:|---|

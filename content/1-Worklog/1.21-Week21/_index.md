@@ -8,6 +8,10 @@ pre: " <b> 1.21. </b> "
 
 ### Week 21 Objectives:
 
+* Practice building a serverless Data Warehouse with Amazon Redshift Serverless.
+* Write a blog summarizing the Amazon Redshift lab.
+* Practice in-memory caching with Amazon ElastiCache (Redis OSS).
+
 ### Tasks completed this week:
 | Day | Task | Start Date | Completion Date | Reference Material |
 |:---:|---|:---:|:---:|---|
