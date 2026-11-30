@@ -10,10 +10,10 @@ pre : " <b> 5.7. </b> "
 
 Sau khi hoàn thành dự án RakiBookery, cần xóa toàn bộ tài nguyên AWS chỉ phục vụ dự án để tránh phát sinh chi phí, đồng thời bảo toàn dữ liệu quan trọng và không ảnh hưởng tài nguyên của dự án khác.
 
-- **Tài khoản:** `987989461846` — region chính: `ap-southeast-1` (Singapore); CloudFront và CloudWatch Dashboard nằm ở `us-east-1`.
-- **Script thực hiện:** `rakibookery-cleanup.sh` — dùng AWS CLI và CloudFormation. **Mặc định chạy thử (dry-run), không xóa gì** cho đến khi truyền `--confirm`.
+&emsp;&#8211; **Tài khoản:** `987989461846` — region chính: `ap-southeast-1` (Singapore); CloudFront và CloudWatch Dashboard nằm ở `us-east-1`.
+<br>&emsp;&#8211; **Script thực hiện:** `rakibookery-cleanup.sh` — dùng AWS CLI và CloudFormation. **Mặc định chạy thử (dry-run), không xóa gì** cho đến khi truyền `--confirm`.
 
-**Download:** [rakibookery-cleanup.sh](/static/scripts/rakibookery-cleanup.sh)
+**Download:** [rakibookery-cleanup.sh](../../../scripts/rakibookery-cleanup.sh)
 
 ---
 
@@ -70,9 +70,9 @@ Chạy lại kiểm kê, xác nhận còn snapshot RDS thủ công hoặc bản 
 
 **Bước 2 – Quyết định các mục loại C**
 
-- Tài nguyên Bedrock có thuộc dự án không?
-- Role IAM nào được phép xóa?
-- Giữ hay xóa automated backup RDS?
+&emsp;&#8211; Tài nguyên Bedrock có thuộc dự án không?
+<br>&emsp;&#8211; Role IAM nào được phép xóa?
+<br>&emsp;&#8211; Giữ hay xóa automated backup RDS?
 
 **Bước 3 – Chạy thử (dry-run)**
 
@@ -112,9 +112,9 @@ Kiểm tra phần "Verification" ở cuối output script, sau đó vào **Billi
 
 ## 5. Chi phí và rủi ro cần lưu ý
 
-- Các khoản tính phí liên tục lớn nhất trước đây: NAT Gateway, Elastic IP, ALB, ECS, RDS.
-- Bucket sao lưu mới tạo sẽ tính phí lưu trữ S3 cho đến khi bạn xóa.
-- Xóa S3 bucket có versioning sẽ xóa vĩnh viễn mọi version — chỉ thực hiện sau khi sao lưu được xác minh.
+&emsp;&#8211; Các khoản tính phí liên tục lớn nhất trước đây: NAT Gateway, Elastic IP, ALB, ECS, RDS.
+<br>&emsp;&#8211; Bucket sao lưu mới tạo sẽ tính phí lưu trữ S3 cho đến khi bạn xóa.
+<br>&emsp;&#8211; Xóa S3 bucket có versioning sẽ xóa vĩnh viễn mọi version — chỉ thực hiện sau khi sao lưu được xác minh.
 
 ---
 

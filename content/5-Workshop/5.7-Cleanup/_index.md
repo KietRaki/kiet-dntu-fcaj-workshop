@@ -10,11 +10,10 @@ pre : " <b> 5.7. </b> "
 
 After completing the RakiBookery project, all AWS resources that served only this project must be removed to avoid ongoing charges, while preserving important data and leaving shared resources untouched.
 
-- **Account:** `987989461846` — primary region: `ap-southeast-1` (Singapore); CloudFront and CloudWatch Dashboard reside in `us-east-1`.
-- **Cleanup script:** `rakibookery-cleanup.sh` — uses AWS CLI and CloudFormation. **Runs in dry-run mode by default and makes no changes** until `--confirm` is passed.
+&emsp;&#8211; **Account:** `987989461846` — primary region: `ap-southeast-1` (Singapore); CloudFront and CloudWatch Dashboard reside in `us-east-1`.
+<br>&emsp;&#8211; **Cleanup script:** `rakibookery-cleanup.sh` — uses AWS CLI and CloudFormation. **Runs in dry-run mode by default and makes no changes** until `--confirm` is passed.
 
-**Download:** [rakibookery-cleanup.sh](/static/scripts/rakibookery-cleanup.sh)
-
+**Download:** [rakibookery-cleanup.sh](../../../scripts/rakibookery-cleanup.sh)
 
 ---
 
@@ -71,9 +70,9 @@ Run the inventory again, check whether any manual RDS snapshot or export still e
 
 **Step 2 – Decide on Category C items**
 
-- Do the Bedrock resources belong to this project?
-- Which IAM roles are safe to delete?
-- Keep or delete automated RDS backups?
+&emsp;&#8211; Do the Bedrock resources belong to this project?
+<br>&emsp;&#8211; Which IAM roles are safe to delete?
+<br>&emsp;&#8211; Keep or delete automated RDS backups?
 
 **Step 3 – Dry run (no changes)**
 
@@ -113,9 +112,9 @@ Review the "Verification" section at the end of the script output, then check **
 
 ## 5. Costs and risks
 
-- The largest ongoing charges prior to cleanup: NAT Gateway, Elastic IP, ALB, ECS, RDS.
-- The newly created backup bucket will incur S3 storage charges until you delete it.
-- Deleting an S3 bucket with versioning enabled permanently removes all versions — only proceed after the backup is verified.
+&emsp;&#8211; The largest ongoing charges prior to cleanup: NAT Gateway, Elastic IP, ALB, ECS, RDS.
+<br>&emsp;&#8211; The newly created backup bucket will incur S3 storage charges until you delete it.
+<br>&emsp;&#8211; Deleting an S3 bucket with versioning enabled permanently removes all versions — only proceed after the backup is verified.
 
 ---
 
