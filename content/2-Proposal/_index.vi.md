@@ -1,9 +1,9 @@
 ---
 title: "Bản đề xuất"
-date: 2026-10-01
+date: 2026-11-30
 weight: 2
 chapter: false
-pre: " <b> 2. </b> "
+pre: "<b>2. </b>"
 ---
 
 # RakiBookery
@@ -15,8 +15,9 @@ pre: " <b> 2. </b> "
 RakiBookery là nền tảng thương mại điện tử chuyên cung cấp dịch vụ quản lý và bán sách trực tuyến. Hệ thống tích hợp các chức năng cốt lõi bao gồm: danh mục sản phẩm, giỏ hàng, quản lý đơn hàng (Order), chương trình khuyến mãi (Promo), xử lý tài nguyên ảnh tải lên, gợi ý sản phẩm thông minh và gửi thông báo đơn hàng. Với đặc điểm xử lý giao dịch mua bán theo thời gian thực và lưu trữ tài nguyên đa phương tiện, hệ thống cần được triển khai trên một hạ tầng có khả năng mở rộng linh hoạt, bảo mật cao và dễ dàng vận hành.
 
 Đề xuất này trình bày giải pháp triển khai hệ thống RakiBookery trên nền tảng Amazon Web Services (AWS) tại Region Singapore (`ap-southeast-1`) theo kiến trúc Cloud-Native, đáp ứng các yêu cầu về tính sẵn sàng cao, bảo mật nhiều lớp và tự động hóa vận hành. Mục tiêu của giải pháp là xây dựng một hạ tầng có khả năng tái sử dụng, chuẩn hóa quy trình theo định hướng DevOps trong môi trường Production.
-<br>&emsp;&#8211; **Thời gian thực hiện dự án:** 4 Sprints / 4 tuần
-<br>&emsp;&#8211; **Quy mô nhân sự:** 5 thành viên (Product Owner: Văn An | Scrum Master: Trương Gia Hào | AWS Admin: Minh Nhật | DevOps & Cloud Engineers: Kiệt, Vũ Bảo)
+
+&emsp;&#8211; **Thời gian thực hiện dự án:** 4 Sprints / 4 tuần
+<br>&emsp;&#8211; **Quy mô nhân sự:** 4 thành viên
 
 ---
 
@@ -26,13 +27,13 @@ RakiBookery là nền tảng thương mại điện tử chuyên cung cấp dị
 
 Trước khi triển khai đề xuất, dự án RakiBookery mới chỉ tồn tại ở dạng mã nguồn ứng dụng (PHP Web Application & MySQL Database) hoạt động cục bộ, gặp phải một số hạn chế:
 
-<br>&emsp;&#8211; **Bảo mật chưa được thắt chặt:** Chưa áp dụng quy định bắt buộc xác thực đa yếu tố (Force MFA Policy) cho toàn bộ IAM users, chưa áp dụng nguyên tắc phân quyền tối thiểu (Least Privilege) và thông tin kết nối Database còn lưu trữ dưới dạng plain-text.
+&emsp;&#8211; **Bảo mật chưa được thắt chặt:** Chưa áp dụng quy định bắt buộc xác thực đa yếu tố (Force MFA Policy) cho toàn bộ IAM users, chưa áp dụng nguyên tắc phân quyền tối thiểu (Least Privilege) và thông tin kết nối Database còn lưu trữ dưới dạng plain-text.
 <br>&emsp;&#8211; **Hạ tầng đơn lẻ, thiếu phân tách mạng:** Ứng dụng và Database chạy chung hoặc chưa được phân tách rõ ràng vào các Private Subnets trong VPC.
 <br>&emsp;&#8211; **Quy trình xử lý thủ công:** Việc tải và xử lý ảnh sản phẩm chưa được tự động hóa; hệ thống thiếu các cơ chế thông báo tự động và AI hỗ trợ gợi ý sản phẩm cho người dùng.
 
 #### Mục tiêu
 
-<br>&emsp;&#8211; Chuẩn hóa việc đóng gói ứng dụng PHP bằng **Docker Image** và quản lý tập trung trên **Amazon ECR**.
+&emsp;&#8211; Chuẩn hóa việc đóng gói ứng dụng PHP bằng **Docker Image** và quản lý tập trung trên **Amazon ECR**.
 <br>&emsp;&#8211; Triển khai ứng dụng dạng Serverless Container với **Amazon ECS Fargate** kết hợp **Application Load Balancer (ALB)**.
 <br>&emsp;&#8211; Xây dựng hạ tầng mạng riêng **Amazon VPC** phân tách Public/Private Subnets tại region Singapore (`ap-southeast-1`).
 <br>&emsp;&#8211; Bắt buộc kích hoạt **Force MFA Policy**, quản lý IAM Least Privilege và lưu trữ thông tin nhạy cảm bí mật trên **AWS Secrets Manager**.
@@ -41,7 +42,7 @@ Trước khi triển khai đề xuất, dự án RakiBookery mới chỉ tồn t
 
 #### Giải pháp
 
-<br>&emsp;&#8211; Thiết kế và khởi tạo hạ tầng VPC Multi-Subnet và RDS MySQL trong Private Subnet.
+&emsp;&#8211; Thiết kế và khởi tạo hạ tầng VPC Multi-Subnet và RDS MySQL trong Private Subnet.
 <br>&emsp;&#8211; Đóng gói ứng dụng PHP với Dockerfile và đẩy lên Amazon ECR.
 <br>&emsp;&#8211; Định tuyến lưu lượng người dùng qua CloudFront CDN và Application Load Balancer tới ECS Fargate.
 <br>&emsp;&#8211; Quản lý secrets tập trung bằng AWS Secrets Manager và bảo vệ thông tin xác thực.
@@ -50,7 +51,7 @@ Trước khi triển khai đề xuất, dự án RakiBookery mới chỉ tồn t
 
 #### Lợi tức đầu tư
 
-<br>&emsp;&#8211; **Tối ưu hóa chi phí (Cost Efficiency):** Sử dụng mô hình Serverless (ECS Fargate, Lambda) giúp chỉ trả chi phí theo tài nguyên thực tế tiêu thụ.
+&emsp;&#8211; **Tối ưu hóa chi phí (Cost Efficiency):** Sử dụng mô hình Serverless (ECS Fargate, Lambda) giúp chỉ trả chi phí theo tài nguyên thực tế tiêu thụ.
 <br>&emsp;&#8211; **Tăng cường bảo mật (Security First):** Đảm bảo an toàn dữ liệu với Force MFA, Secrets Manager, Private Subnet cách ly Database và AWS WAF chống tấn công Web PHP.
 <br>&emsp;&#8211; **Tự động hóa vận hành (Operational Excellence):** Giảm thiểu thao tác thủ công trong quản lý hạ tầng và xử lý dữ liệu truyền thông (media).
 
@@ -60,11 +61,52 @@ Trước khi triển khai đề xuất, dự án RakiBookery mới chỉ tồn t
 
 #### Kiến trúc tổng thể
 
-Cần bổ sung
+{{< img src="images/5-Workshop/5.1-Workshop-overview/aws_diagram.jpg" alt="AWS Diagram" >}}
+
+Kiến trúc triển khai được xây dựng trên hai Availability Zone để cải thiện tính sẵn sàng:
+
+&emsp;&#8211; **Tên miền & Bảo vệ đầu vào (Edge & Security)**
+    <br>&emsp;&emsp;+ Người dùng truy cập thông qua **Amazon Route 53** để phân giải tên miền.
+    <br>&emsp;&emsp;+ **AWS WAF** được đặt trước lớp phân phối để lọc và bảo vệ hệ thống khỏi các lỗ hổng web và tấn công mạng.
+
+&emsp;&#8211; **Phân phối Frontend & Tệp tĩnh**
+    <br>&emsp;&emsp;+ Nội dung tĩnh được lưu trữ trên **Amazon S3 (Static Web)** và phân phối toàn cầu thông qua **Amazon CloudFront** giúp giảm độ trễ truy cập cho người dùng.
+
+&emsp;&#8211; **Xử lý API & Tính toán (Compute Layer)**
+    <br>&emsp;&emsp;+ Lưu lượng API từ **Amazon CloudFront** được chuyển tới **Application Load Balancer (ALB)** đặt tại Public Subnet.
+    <br>&emsp;&emsp;+ ALB điều hướng các API Call (**2.4 Route API Call**) tới lớp ứng dụng nằm trong **Auto Scaling group** trải dài trên hai Private Subnet của 2 AZ.
+    <br>&emsp;&emsp;+ Lớp xử lý backend kết nối trực tiếp ra bên ngoài với **Amazon S3 (Media)** qua **VPC Endpoints** để thực hiện các thao tác upload/fetch tệp.
+
+&emsp;&#8211; **Tích hợp Trí tuệ nhân tạo (AI & RAG Architecture)**
+    <br>&emsp;&emsp;+ Hệ thống tích hợp khả năng AI thông qua **Amazon Bedrock**.
+    <br>&emsp;&emsp;+ Các truy vấn dữ liệu tri thức được thực hiện qua luồng RAG Embeddings Query (**2.8**) kết nối với **S3 Vector** và **KB Bucket (Knowledge Base)** để trích xuất dữ liệu vector tri thức (**2.9 Fetch Vector Knowledge**).
+
+&emsp;&#8211; **Cơ sở dữ liệu (Database Layer)**
+    <br>&emsp;&emsp;+ **Amazon RDS MySQL** được triển khai theo mô hình Multi-AZ trên các Private Subnet độc lập.
+    <br>&emsp;&emsp;+ Dữ liệu được đồng bộ liên tục giữa Primary Database và Standby Database (**2.6 Sync Replication**) nhằm đảm bảo khả năng chịu lỗi và duy trì tính sẵn sàng của dữ liệu.
+
+&emsp;&#8211; **Quy trình CI/CD & Triển khai tự động**
+    <br>&emsp;&emsp;+ Lập trình viên push mã nguồn lên **GitHub**.
+    <br>&emsp;&emsp;+ **GitHub Actions** tự động xác thực an toàn với **AWS STS** qua giao thức OIDC (**1.2 OIDC Auth**), tiến hành build container image và push lên **Amazon ECR** (**1.3 Push Image**).
+    <br>&emsp;&emsp;+ Quá trình pull image và tự động triển khai phiên bản mới được quản lý và phối hợp thông qua **Amazon API Gateway** (**1.4 Pull & Deploy**).
+
+&emsp;&#8211; **Bảo mật, Quản trị & Hạ tầng dạng Mã (Security & Infrastructure)**
+    <br>&emsp;&emsp;+ **AWS IAM** phân quyền truy cập chi tiết cho từng tài nguyên.
+    <br>&emsp;&emsp;+ **AWS Secrets Manager** lưu trữ và quản lý các thông tin nhạy cảm (API keys, DB credentials).
+    <br>&emsp;&emsp;+ **AWS CloudFormation** được sử dụng để tự động hóa, chuẩn hóa việc khởi tạo và quản lý toàn bộ hạ tầng phần cứng/dịch vụ dạng mã (IaC).
+
+&emsp;&#8211; **Giám sát & Cảnh báo (Observability)**
+    <br>&emsp;&emsp;+ **Amazon CloudWatch** thu thập metric và VPC Flow Logs (**3.1**).
+    <br>&emsp;&emsp;+ Log được chuyển về lưu trữ lâu dài trên **Amazon S3 (Logs)** (**3.2 Archive Logs**).
+    <br>&emsp;&emsp;+ Khi phát hiện sự cố hoặc cảnh báo, **Amazon SNS** tự động gửi thông báo email đến đội ngũ DevOps / EndUser (**3.3 Send Alert**).
 
 #### Kiến trúc kết nối dịch vụ
 
-Cần bổ sung
+{{< img src="images/5-Workshop/5.1-Workshop-overview/aws_diagram2.jpg" alt="AWS Diagram" >}}
+
+&emsp;&#8211; Người dùng truy cập ứng dụng qua Internet Gateway và Application Load Balancer (ALB).
+<br>&emsp;&#8211; Frontend và backend được đóng gói thành container, vận hành bằng Amazon ECS Fargate trong ECS Cluster.
+<br>&emsp;&#8211; AWS Cloud Map được sử dụng để quản lý Service Discovery giữa các Container trong ECS Cluster, giúp các dịch vụ giao tiếp nội bộ mà không cần phải cập nhật lại IP khi cập nhật Task Revision mới.
 
 #### Các thành phần kiến trúc
 
@@ -122,7 +164,7 @@ Hệ thống tối ưu hóa chi phí dựa trên mô hình **AWS Pay-As-You-Go**
 
 Sau khi hoàn thành triển khai dự án RakiBookery, hệ thống dự kiến đạt được các kết quả sau:
 
-<br>&emsp;&#8211; **Hạ tầng chuẩn hóa Cloud-Native:** Toàn bộ hệ thống Web E-commerce RakiBookery vận hành ổn định, bảo mật trên AWS ECS Fargate và RDS MySQL tại region Singapore.
+&emsp;&#8211; **Hạ tầng chuẩn hóa Cloud-Native:** Toàn bộ hệ thống Web E-commerce RakiBookery vận hành ổn định, bảo mật trên AWS ECS Fargate và RDS MySQL tại region Singapore.
 <br>&emsp;&#8211; **Tự động hóa & Tích hợp AI:** Tự động hóa quy trình xử lý tài nguyên media bằng Serverless Lambda, phát cảnh báo đơn hàng qua SNS và thử nghiệm tính năng AI gợi ý sản phẩm dựa trên Amazon Bedrock.
 <br>&emsp;&#8211; **Bảo mật và Vận hành chuẩn mực:** Tuân thủ quy định Force MFA, kiểm soát IAM Least Privilege, mã hóa tài nguyên S3/Secrets và đóng gói bộ tài liệu hướng dẫn vận hành (Runbook) đầy đủ cho nhóm.
 

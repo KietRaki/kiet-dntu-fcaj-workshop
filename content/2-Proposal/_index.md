@@ -1,9 +1,9 @@
 ---
 title: "Proposal"
-date: 2026-10-01
+date: 2026-11-30
 weight: 2
 chapter: false
-pre: " <b> 2. </b> "
+pre: "<b>2. </b>"
 ---
 
 # RakiBookery
@@ -15,8 +15,9 @@ pre: " <b> 2. </b> "
 RakiBookery is an e-commerce platform specialized in online book management and sales services. The system integrates core functionalities including: product catalog, shopping cart, order management (Order), promotions (Promo), uploaded image resource processing, intelligent product recommendations, and order notification delivery. Given its nature of handling real-time purchase transactions and storing multimedia resources, the system requires deployment on an infrastructure with flexible scalability, high security, and ease of operation.
 
 This proposal presents a solution for deploying the RakiBookery system on Amazon Web Services (AWS) in the Singapore Region (`ap-southeast-1`) following a Cloud-Native architecture, meeting requirements for high availability, multi-layered security, and operational automation. The goal of this solution is to build a reusable infrastructure that standardizes processes in alignment with DevOps principles in a Production environment.
-<br>&emsp;&#8211; **Project Duration:** 4 Sprints / 4 weeks
-<br>&emsp;&#8211; **Team Size:** 5 members (Product Owner: Văn An | Scrum Master: Trương Gia Hào | AWS Admin: Minh Nhật | DevOps & Cloud Engineers: Kiệt, Vũ Bảo)
+
+&emsp;&#8211; **Project Duration:** 4 Sprints / 4 weeks
+<br>&emsp;&#8211; **Team Size:** 4 members
 
 ---
 
@@ -26,13 +27,13 @@ This proposal presents a solution for deploying the RakiBookery system on Amazon
 
 Prior to implementing this proposal, the RakiBookery project only existed as application source code (PHP Web Application & MySQL Database) running locally, facing several limitations:
 
-<br>&emsp;&#8211; **Insufficient Security Hardening:** No enforcement of Multi-Factor Authentication (Force MFA Policy) for all IAM users, no application of the Least Privilege principle, and Database connection credentials stored in plain-text.
+&emsp;&#8211; **Insufficient Security Hardening:** No enforcement of Multi-Factor Authentication (Force MFA Policy) for all IAM users, no application of the Least Privilege principle, and Database connection credentials stored in plain-text.
 <br>&emsp;&#8211; **Single-tier Infrastructure, Lack of Network Segmentation:** The application and Database run together or have not been clearly separated into Private Subnets within a VPC.
 <br>&emsp;&#8211; **Manual Processing Workflows:** Product image upload and processing has not been automated; the system lacks automatic notification mechanisms and AI-powered product recommendation support for users.
 
 #### Objectives
 
-<br>&emsp;&#8211; Standardize PHP application packaging using **Docker Images** and centrally manage them on **Amazon ECR**.
+&emsp;&#8211; Standardize PHP application packaging using **Docker Images** and centrally manage them on **Amazon ECR**.
 <br>&emsp;&#8211; Deploy the application as a Serverless Container with **Amazon ECS Fargate** combined with an **Application Load Balancer (ALB)**.
 <br>&emsp;&#8211; Build a private **Amazon VPC** network infrastructure with separated Public/Private Subnets in the Singapore region (`ap-southeast-1`).
 <br>&emsp;&#8211; Enforce **Force MFA Policy** activation, manage IAM Least Privilege, and store sensitive credentials securely on **AWS Secrets Manager**.
@@ -41,7 +42,7 @@ Prior to implementing this proposal, the RakiBookery project only existed as app
 
 #### Solution
 
-<br>&emsp;&#8211; Design and provision a Multi-Subnet VPC infrastructure and RDS MySQL in a Private Subnet.
+&emsp;&#8211; Design and provision a Multi-Subnet VPC infrastructure and RDS MySQL in a Private Subnet.
 <br>&emsp;&#8211; Package the PHP application with a Dockerfile and push it to Amazon ECR.
 <br>&emsp;&#8211; Route user traffic through CloudFront CDN and Application Load Balancer to ECS Fargate.
 <br>&emsp;&#8211; Centrally manage secrets with AWS Secrets Manager and protect authentication credentials.
@@ -50,7 +51,7 @@ Prior to implementing this proposal, the RakiBookery project only existed as app
 
 #### Return on Investment
 
-<br>&emsp;&#8211; **Cost Efficiency:** Using the Serverless model (ECS Fargate, Lambda) ensures payment only for actual resources consumed.
+&emsp;&#8211; **Cost Efficiency:** Using the Serverless model (ECS Fargate, Lambda) ensures payment only for actual resources consumed.
 <br>&emsp;&#8211; **Security First:** Ensures data safety with Force MFA, Secrets Manager, Private Subnet database isolation, and AWS WAF to protect against PHP Web attacks.
 <br>&emsp;&#8211; **Operational Excellence:** Minimizes manual operations in infrastructure management and media data processing.
 
@@ -60,11 +61,52 @@ Prior to implementing this proposal, the RakiBookery project only existed as app
 
 #### Overall Architecture
 
-To be added
+{{< img src="images/5-Workshop/5.1-Workshop-overview/aws_diagram.jpg" alt="AWS Diagram" >}}
+
+The deployment architecture is built across two Availability Zones to improve high availability:
+
+&emsp;&#8211; **Domain Name & Entry Protection (Edge & Security)**
+    <br>&emsp;&emsp;+ Users access the system via **Amazon Route 53** for domain name resolution.
+    <br>&emsp;&emsp;+ **AWS WAF** is placed in front of the distribution layer to filter traffic and protect the system against web vulnerabilities and cyberattacks.
+
+&emsp;&#8211; **Frontend & Static Asset Distribution**
+    <br>&emsp;&emsp;+ Static content is hosted on **Amazon S3 (Static Web)** and globally distributed through **Amazon CloudFront** to reduce latency for users.
+
+&emsp;&#8211; **API Processing & Compute Layer**
+    <br>&emsp;&emsp;+ API traffic from **Amazon CloudFront** is forwarded to the **Application Load Balancer (ALB)** located in the Public Subnets.
+    <br>&emsp;&emsp;+ The ALB routes API calls (**2.4 Route API Call**) to the application layer running inside an **Auto Scaling group** spanned across two Private Subnets in 2 AZs.
+    <br>&emsp;&emsp;+ The backend processing layer connects directly out to **Amazon S3 (Media)** via **VPC Endpoints** to execute file upload/fetch operations.
+
+&emsp;&#8211; **Generative AI Integration (AI & RAG Architecture)**
+    <br>&emsp;&emsp;+ The system integrates AI capabilities using **Amazon Bedrock**.
+    <br>&emsp;&emsp;+ Knowledge queries are processed through the RAG Embeddings Query flow (**2.8**), connecting to **S3 Vector** and **KB Bucket (Knowledge Base)** to fetch vector knowledge data (**2.9 Fetch Vector Knowledge**).
+
+&emsp;&#8211; **Database Layer**
+    <br>&emsp;&emsp;+ **Amazon RDS MySQL** is deployed in a Multi-AZ configuration across isolated Private Subnets.
+    <br>&emsp;&emsp;+ Data is continuously synchronized between the Primary Database and Standby Database (**2.6 Sync Replication**) to ensure fault tolerance and maintain high availability.
+
+&emsp;&#8211; **CI/CD Pipeline & Automated Deployment**
+    <br>&emsp;&emsp;+ Developers push source code to **GitHub**.
+    <br>&emsp;&emsp;+ **GitHub Actions** securely authenticates with **AWS STS** via OIDC (**1.2 OIDC Auth**), builds the container image, and pushes it to **Amazon ECR** (**1.3 Push Image**).
+    <br>&emsp;&emsp;+ The process of pulling the image and automatically deploying the new version is managed and orchestrated via **Amazon API Gateway** (**1.4 Pull & Deploy**).
+
+&emsp;&#8211; **Security, Identity & Infrastructure as Code**
+    <br>&emsp;&emsp;+ **AWS IAM** manages fine-grained access control for each resource.
+    <br>&emsp;&emsp;+ **AWS Secrets Manager** stores and manages sensitive credentials (API keys, DB credentials).
+    <br>&emsp;&emsp;+ **AWS CloudFormation** is used to automate, standardize, and manage the provisioning of all infrastructure as code (IaC).
+
+&emsp;&#8211; **System Observability & Alerting**
+    <br>&emsp;&emsp;+ **Amazon CloudWatch** collects metrics and VPC Flow Logs (**3.1**).
+    <br>&emsp;&emsp;+ Logs are archived long-term to **Amazon S3 (Logs)** (**3.2 Archive Logs**).
+    <br>&emsp;&emsp;+ When issues or alerts are triggered, **Amazon SNS** automatically dispatches email notifications to the DevOps / EndUser team (**3.3 Send Alert**).
 
 #### Service Connection Architecture
 
-To be added
+{{< img src="images/5-Workshop/5.1-Workshop-overview/aws_diagram2.jpg" alt="AWS Diagram" >}}
+
+&emsp;&#8211; Users access the application through the Internet Gateway and Application Load Balancer (ALB).
+<br>&emsp;&#8211; The frontend and backend are packaged into containers and run on Amazon ECS Fargate inside the ECS Cluster.
+<br>&emsp;&#8211; AWS Cloud Map is used for Service Discovery between containers in the ECS Cluster, allowing services to communicate internally without needing to update IP addresses when task revisions change.
 
 #### Architecture Components
 
@@ -122,7 +164,7 @@ The system optimizes costs based on the **AWS Pay-As-You-Go** and **Serverless**
 
 Upon completion of the RakiBookery project deployment, the system is expected to achieve the following outcomes:
 
-<br>&emsp;&#8211; **Standardized Cloud-Native Infrastructure:** The entire RakiBookery Web E-commerce system operates stably and securely on AWS ECS Fargate and RDS MySQL in the Singapore region.
+&emsp;&#8211; **Standardized Cloud-Native Infrastructure:** The entire RakiBookery Web E-commerce system operates stably and securely on AWS ECS Fargate and RDS MySQL in the Singapore region.
 <br>&emsp;&#8211; **Automation & AI Integration:** Automate media resource processing workflows with Serverless Lambda, broadcast order alerts via SNS, and experiment with AI product recommendation features powered by Amazon Bedrock.
 <br>&emsp;&#8211; **Security and Operational Best Practices:** Comply with Force MFA regulations, enforce IAM Least Privilege controls, encrypt S3/Secrets resources, and package a complete operational guide (Runbook) for the team.
 
