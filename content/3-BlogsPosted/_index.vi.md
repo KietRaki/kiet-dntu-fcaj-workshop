@@ -12,4 +12,5 @@ Blog này giới thiệu về việc import dữ liệu từ S3 đến DynamoDB,
 ### [Blog 2 - Xây dựng một Kho dữ liệu Phi máy chủ với Amazon Redshift](3.2-Blog2/)
 Blog này giới thiệu về việc xây dựng một hệ thống kho dữ liệu phi máy chủ trên AWS bằng Amazon Redshift Serverless. Lab bao gồm các bước lưu trữ dữ liệu trên S3, cấu hình IAM Role, nạp và phân tích dữ liệu bằng Query Editor v2, quản lý metadata với AWS Glue, theo dõi hiệu suất qua CloudWatch và thực hành Backup & Disaster Recovery bằng Manual Snapshot. Qua đó, bạn sẽ hiểu cách các dịch vụ AWS phối hợp trong một pipeline dữ liệu hoàn chỉnh và cách bảo vệ dữ liệu khỏi rủi ro mất mát.
 
-<!-- ### [Blog 3 - ...](3.3-Blog3/) -->
+### [Blog 3 - Aurora PostgreSQL + DuckDB nhúng: Truy vấn Data Lake không cần ETL](3.3-Blog3/)
+Blog này khám phá tính năng mới của Aurora PostgreSQL cho phép truy vấn trực tiếp dữ liệu Parquet và Apache Iceberg trên S3 thông qua bộ máy DuckDB nhúng sẵn, không cần pipeline ETL riêng. Qua các thử nghiệm thực tế, blog trình bày cách DuckDB tối ưu việc đọc S3, điều gì xảy ra khi truy vấn hết RAM, rủi ro ẩn khi dùng Dedicated Reader và các giới hạn quan trọng như foreign table chỉ đọc, kiểu dữ liệu không được hỗ trợ. Blog cũng phân tích sự đánh đổi về chi phí để giúp bạn quyết định khi nào nên dùng kiến trúc này và khi nào vẫn cần OLAP engine chuyên dụng.
