@@ -8,9 +8,9 @@ pre: " <b> 3.1. </b> "
 
 # Xây dựng Pipeline Serverless: Import dữ liệu từ S3 đến DynamoDB
 
-Xin chào mọi người, mình là Nguyễn Vũ Tuấn Kiệt, hiện đang thực tập với vị trí Data Analyst. Tôi đã thực tập được 2 tháng thì trong quá trình thực tập, mình có cơ hội tìm hiểu sâu hơn về các dịch vụ AWS, đặc biệt là những dịch vụ liên quan đến lưu trữ, xử lý và phân tích dữ liệu. Bên cạnh việc học lý thuyết, mình cũng muốn tự xây dựng các bài lab nhỏ để hiểu rõ hơn cách những dịch vụ này được kết hợp trong một hệ thống thực tế.
+Xin chào mọi người, mình là Nguyễn Vũ Tuấn Kiệt, hiện đang thực tập với vị trí Data Analyst. Em đã thực tập được 2 tháng thì trong quá trình thực tập, mình có cơ hội tìm hiểu sâu hơn về các dịch vụ AWS, đặc biệt là những dịch vụ liên quan đến lưu trữ, xử lý và phân tích dữ liệu. Bên cạnh việc học lý thuyết, mình cũng muốn tự xây dựng các bài lab nhỏ để hiểu rõ hơn cách những dịch vụ này được kết hợp trong một hệ thống thực tế.
 
-Trong bài viết này, mình sẽ chia sẻ một lab mà mình đã thực hiện với mục tiêu xây dựng một pipeline xử lý dữ liệu đơn giản theo kiến trúc serverless. Những ai mà đi theo hướng Data như tôi thì có thể làm theo để biết các dịch vụ AWS hoạt động như thế nào. Cụ thể, mình sử dụng Amazon S3 để lưu file CSV, AWS Lambda để đọc và xử lý dữ liệu, Amazon DynamoDB để lưu dữ liệu sau khi xử lý và Amazon CloudWatch để theo dõi log. Khi một file CSV mới được upload lên S3, Lambda sẽ tự động được kích hoạt, đọc dữ liệu, kiểm tra tính hợp lệ của từng record và ghi những record hợp lệ vào DynamoDB.
+Trong bài viết này, mình sẽ chia sẻ một lab mà mình đã thực hiện với mục tiêu xây dựng một pipeline xử lý dữ liệu đơn giản theo kiến trúc serverless. Những ai mà đi theo hướng Data như em thì có thể làm theo để biết các dịch vụ AWS hoạt động như thế nào. Cụ thể, mình sử dụng Amazon S3 để lưu file CSV, AWS Lambda để đọc và xử lý dữ liệu, Amazon DynamoDB để lưu dữ liệu sau khi xử lý và Amazon CloudWatch để theo dõi log. Khi một file CSV mới được upload lên S3, Lambda sẽ tự động được kích hoạt, đọc dữ liệu, kiểm tra tính hợp lệ của từng record và ghi những record hợp lệ vào DynamoDB.
 
 **1. Tổng quan về bài lab**
 

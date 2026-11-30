@@ -30,5 +30,5 @@ pre: " <b> 1.13. </b> "
 <br>&emsp;&emsp;○ Hoàn thành 4 phần đầu của khóa học Introduction to Python, với các nội dung từ kiến thức Python cơ bản đến Variables, Conditions và Data Structures.
 
 &emsp;◉ Thứ 6:
-<br>&emsp;&emsp;○ Buổi sự kiện giúp tôi hiểu rõ hơn về mối quan hệ giữa Cloud, AI và Software Development.
+<br>&emsp;&emsp;○ Buổi sự kiện giúp em hiểu rõ hơn về mối quan hệ giữa Cloud, AI và Software Development.
 <br>&emsp;&emsp;○ Hoàn thành phần 'Vòng lặp' của khóa học Introduction to Python, với các nội dung hướng dẫn sử dụng vòng lặp for và while, hàm range, lặp lại các index, vòng lặp lồng nhau và các hàm có/không có kiểu trả về.

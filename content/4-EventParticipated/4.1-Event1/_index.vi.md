@@ -13,7 +13,7 @@ pre: " <b> 4.1. </b> "
 ## Mục đích của sự kiện
 
 - AWS Cloud and AI Day Hanoi là sự kiện kéo dài một ngày do AWS tổ chức vào 29/09/2026, nhằm kết nối cộng đồng công nghệ với các chuyên gia AWS và giới thiệu những công nghệ Cloud và AI mới nhất. Amazon Web Services, Inc.
-- Tôi tham gia sự kiện trực tuyến tại Công ty TNHH AWS Việt Nam ở thành phố Hồ Chí Minh. Trước khi sự kiện bắt đầu, có khu vực buffet gồm các đồ ăn như: bánh sừng bò, bánh mì, sandwich, nước ép cam,...
+- Em tham gia sự kiện trực tuyến tại Công ty TNHH AWS Việt Nam ở thành phố Hồ Chí Minh. Trước khi sự kiện bắt đầu, có khu vực buffet gồm các đồ ăn như: bánh sừng bò, bánh mì, sandwich, nước ép cam,...
 {{< img src="images/4-EventParticipated/event1/Buffet_area_before_event_started.jpg" alt="Buffet area" width="800" >}}
 - Sự kiện tập trung vào các chủ đề chính:
     + Agentic AI và ứng dụng AI trong thực tế.

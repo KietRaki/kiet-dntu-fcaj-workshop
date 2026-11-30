@@ -8,11 +8,11 @@ pre: " <b> 3.3. </b> "
 
 # Aurora PostgreSQL + DuckDB nhúng: Truy vấn Data Lake không cần ETL
 
-Chào mọi người, trong các bài blog trước tôi đã chia sẻ về việc xây dựng data pipeline và data warehouse trên AWS. Lần này, trong quá trình tiếp tục tìm hiểu về Data Analytics khi thực tập, tôi tình cờ biết đến một tính năng mới rất thú vị mà AWS công bố vào ngày 30 tháng 9 năm 2026: **Amazon Aurora PostgreSQL giờ đây hỗ trợ truy vấn trực tiếp dữ liệu Apache Iceberg và Parquet được lưu trên S3 thông qua một bộ máy cột DuckDB được nhúng trực tiếp bên trong tiến trình PostgreSQL.**
+Chào mọi người, trong các bài blog trước em đã chia sẻ về việc xây dựng data pipeline và data warehouse trên AWS. Lần này, trong quá trình tiếp tục tìm hiểu về Data Analytics khi thực tập, em tình cờ biết đến một tính năng mới rất thú vị mà AWS công bố vào ngày 30 tháng 9 năm 2026: **Amazon Aurora PostgreSQL giờ đây hỗ trợ truy vấn trực tiếp dữ liệu Apache Iceberg và Parquet được lưu trên S3 thông qua một bộ máy cột DuckDB được nhúng trực tiếp bên trong tiến trình PostgreSQL.**
 
-Điều khiến tôi tò mò là ý tưởng có thể truy vấn dữ liệu lịch sử trong Data Lake trực tiếp từ Aurora bằng SQL thông thường, mà không cần xây dựng và duy trì một pipeline ETL riêng biệt. Nghe có vẻ rất hấp dẫn, vì vậy tôi quyết định tìm hiểu xem thực sự bên dưới diễn ra điều gì - và phải đánh đổi những gì.
+Điều khiến em tò mò là ý tưởng có thể truy vấn dữ liệu lịch sử trong Data Lake trực tiếp từ Aurora bằng SQL thông thường, mà không cần xây dựng và duy trì một pipeline ETL riêng biệt. Nghe có vẻ rất hấp dẫn, vì vậy em quyết định tìm hiểu xem thực sự bên dưới diễn ra điều gì - và phải đánh đổi những gì.
 
-Trong bài blog này, tôi sẽ chia sẻ những gì tôi học được qua một loạt thử nghiệm khám phá kiến trúc này.
+Trong bài blog này, em sẽ chia sẻ những gì em học được qua một loạt thử nghiệm khám phá kiến trúc này.
 
 ---
 
@@ -34,7 +34,7 @@ Tính năng Aurora + DuckDB mới mang đến một hướng khác. Dữ liệu 
 
 {{< img src="images/3-BlogsPosted/blog3/AuroraPostgreeSQLwithDuckDB.png" alt="Truy vấn Data Lake không cần ETL" >}}
 
-Hai mô hình tôi so sánh:
+Hai mô hình em so sánh:
 
 **Mô hình A - ETL truyền thống:**
 ```text
@@ -64,7 +64,7 @@ Aurora PostgreSQL Cluster
 
 ## Thử nghiệm 1: Điều gì xảy ra khi loại bỏ pipeline ETL?
 
-Điều đầu tiên tôi thử là thiết lập một foreign table trỏ đến vị trí trên S3 rồi join với bảng giao dịch trực tiếp trong cùng một câu truy vấn.
+Điều đầu tiên em thử là thiết lập một foreign table trỏ đến vị trí trên S3 rồi join với bảng giao dịch trực tiếp trong cùng một câu truy vấn.
 
 Ví dụ, trong tình huống bán lẻ, bạn có thể khai báo foreign table như sau:
 
@@ -99,13 +99,13 @@ WHERE o.order_status = 'PROCESSING';
 
 Cách này chạy gọn gàng. Không cần lên lịch ETL, không có dữ liệu trùng lặp trong Aurora, và truy vấn thấy ngay các file Parquet mới hoặc snapshot Iceberg ngay khi chúng vừa được đưa lên S3.
 
-Tuy nhiên, tôi nhận ra một điều quan trọng: **công việc tính toán không biến mất - nó chỉ chuyển vào bên trong Aurora instance.** Thay vì một Glue worker làm công việc nặng lúc 2 giờ sáng, bây giờ chính database instance của bạn phải đọc các object trên S3, giải nén buffer và xây dựng hash table theo nhu cầu.
+Tuy nhiên, em nhận ra một điều quan trọng: **công việc tính toán không biến mất - nó chỉ chuyển vào bên trong Aurora instance.** Thay vì một Glue worker làm công việc nặng lúc 2 giờ sáng, bây giờ chính database instance của bạn phải đọc các object trên S3, giải nén buffer và xây dựng hash table theo nhu cầu.
 
 ---
 
 ## Thử nghiệm 2: DuckDB tối ưu việc đọc dữ liệu như thế nào - và khi nào nó gặp khó?
 
-Tôi tò mò về cách DuckDB xử lý việc đọc dữ liệu thực tế từ S3. Hóa ra cách triển khai dùng ba kỹ thuật chính:
+Em tò mò về cách DuckDB xử lý việc đọc dữ liệu thực tế từ S3. Hóa ra cách triển khai dùng ba kỹ thuật chính:
 
 1. **Lược bỏ cột không cần thiết (Column Pruning):** Chỉ những byte range của các cột bạn thực sự chọn mới được kéo về từ S3. Nếu file Parquet có 80 cột nhưng truy vấn chỉ cần 2, phần còn lại được bỏ qua hoàn toàn.
 2. **Đẩy điều kiện lọc xuống và bỏ qua Row Group:** DuckDB đọc metadata của file Parquet trước khi tải dữ liệu. Nếu truy vấn lọc theo `date >= '2026-01-01'`, nó bỏ qua các row group mà metadata cho thấy không có dữ liệu khớp.
@@ -122,7 +122,7 @@ Một điểm nữa đáng lưu ý: **cache trên đĩa chỉ tồn tại tạm 
 
 ## Thử nghiệm 3: Điều gì xảy ra khi truy vấn phân tích hết RAM?
 
-Đây là một trong những điều khiến tôi bất ngờ nhất. PostgreSQL phân bổ phần lớn RAM của instance (thông thường **65% đến 75%**) cho `shared_buffers` để cache các trang dữ liệu native phục vụ tốc độ giao dịch OLTP.
+Đây là một trong những điều khiến em bất ngờ nhất. PostgreSQL phân bổ phần lớn RAM của instance (thông thường **65% đến 75%**) cho `shared_buffers` để cache các trang dữ liệu native phục vụ tốc độ giao dịch OLTP.
 
 Các truy vấn foreign table **không dùng `shared_buffers`**. Thay vào đó, Aurora quản lý bộ nhớ cho các tác vụ phân tích DuckDB bằng một tham số riêng: `aurora_analytics.query_mem`.
 
@@ -151,7 +151,7 @@ Giải pháp tự nhiên khi gặp tranh chấp tài nguyên là chuyển các t
 <br>&emsp;&#8211; Gán promotion tier 15 để instance này không bao giờ trở thành primary khi failover.
 <br>&emsp;&#8211; Giữ cho các thao tác ghi OLTP trên primary hoàn toàn tách biệt khỏi các đợt tăng CPU do DuckDB gây ra.
 
-Điều này giúp ích rất nhiều, nhưng tôi phát hiện ra một cái bẫy ẩn: **các truy vấn phân tích chạy lâu trên reader vẫn có thể làm suy giảm hiệu năng primary writer thông qua MVCC bloat của PostgreSQL.**
+Điều này giúp ích rất nhiều, nhưng em phát hiện ra một cái bẫy ẩn: **các truy vấn phân tích chạy lâu trên reader vẫn có thể làm suy giảm hiệu năng primary writer thông qua MVCC bloat của PostgreSQL.**
 
 Cụ thể là: nếu một truy vấn phức tạp trên reader chạy trong 45 phút, nó giữ một transaction snapshot ở trạng thái mở. Nó gửi phản hồi (`hot_standby_feedback`) lên primary. Kết quả là autovacuum của PostgreSQL trên writer không thể xóa các dead tuple bị xóa sau thời điểm snapshot của reader. Theo thời gian, điều này gây ra table bloat trên cơ sở dữ liệu giao dịch chính, index scan chậm đi và dung lượng đĩa tăng lên.
 
@@ -161,7 +161,7 @@ Biện pháp giảm thiểu là phải cưỡng chế `statement_timeout` trên 
 
 ## Thử nghiệm 5: Các giới hạn cần biết trước khi thiết kế xung quanh tính năng này
 
-Trước khi quyết định dùng kiến trúc này, tôi tìm thấy một số ràng buộc đáng lưu ý:
+Trước khi quyết định dùng kiến trúc này, em tìm thấy một số ràng buộc đáng lưu ý:
 
 **Foreign table chỉ cho phép đọc.** `INSERT`, `UPDATE`, `DELETE`, `TRUNCATE` và `COPY FROM` đều thất bại. Nếu bạn cần ghi ngược dữ liệu vào lake, vẫn cần dùng Spark, Athena hoặc các công cụ Iceberg catalog.
 
@@ -201,7 +201,7 @@ Một điểm cần chú ý với Aurora Serverless v2: nếu nhiều người d
 
 ## Tổng kết
 
-Sau khi đi qua tất cả các thử nghiệm này, đây là cách tôi nhìn nhận về khi nào nên dùng và khi nào không nên dùng tính năng này:
+Sau khi đi qua tất cả các thử nghiệm này, đây là cách em nhìn nhận về khi nào nên dùng và khi nào không nên dùng tính năng này:
 
 | Mô hình kiến trúc | Hoạt động tốt khi | Rủi ro chính |
 |---|---|---|
@@ -215,8 +215,8 @@ Sau khi đi qua tất cả các thử nghiệm này, đây là cách tôi nhìn 
 
 ## Kết luận
 
-Đây là một trong những chủ đề thú vị nhất tôi khám phá trong quá trình thực tập. Tích hợp Aurora + DuckDB thực sự hữu ích cho một số pattern truy vấn nhất định, đặc biệt cho các cổng thông tin nội bộ hoặc dashboard vận hành cần kết hợp dữ liệu giao dịch trực tiếp với dữ liệu lake lịch sử.
+Đây là một trong những chủ đề thú vị nhất em khám phá trong quá trình thực tập. Tích hợp Aurora + DuckDB thực sự hữu ích cho một số pattern truy vấn nhất định, đặc biệt cho các cổng thông tin nội bộ hoặc dashboard vận hành cần kết hợp dữ liệu giao dịch trực tiếp với dữ liệu lake lịch sử.
 
-Dù vậy, nó không phải sự thay thế cho ETL pipeline hoặc OLAP engine chuyên dụng trong mọi tình huống. Bài học quan trọng nhất với tôi là: loại bỏ ETL không loại bỏ công việc tính toán - nó chỉ chuyển công việc đó vào bên trong database instance. Nếu không lên kế hoạch cẩn thận về bộ nhớ, đĩa và các pattern truy vấn, bạn có thể kết thúc với hiệu năng tệ hơn và chi phí cao hơn so với pipeline mà bạn đã thay thế.
+Dù vậy, nó không phải sự thay thế cho ETL pipeline hoặc OLAP engine chuyên dụng trong mọi tình huống. Bài học quan trọng nhất với em là: loại bỏ ETL không loại bỏ công việc tính toán - nó chỉ chuyển công việc đó vào bên trong database instance. Nếu không lên kế hoạch cẩn thận về bộ nhớ, đĩa và các pattern truy vấn, bạn có thể kết thúc với hiệu năng tệ hơn và chi phí cao hơn so với pipeline mà bạn đã thay thế.
 
-Nếu bạn đang tìm hiểu về Data Analytics trên AWS và muốn hiểu các kiến trúc lakehouse hiện đại, tôi khuyến khích bạn thử tính năng này trong môi trường lab. Hãy nhớ kiểm tra các truy vấn nặng nhất, theo dõi `oldest_reader_feedback_xid_age` trên reader instance, và dọn dẹp tài nguyên sau khi hoàn thành để tránh phát sinh chi phí ngoài dự kiến nhé.
+Nếu bạn đang tìm hiểu về Data Analytics trên AWS và muốn hiểu các kiến trúc lakehouse hiện đại, em khuyến khích bạn thử tính năng này trong môi trường lab. Hãy nhớ kiểm tra các truy vấn nặng nhất, theo dõi `oldest_reader_feedback_xid_age` trên reader instance, và dọn dẹp tài nguyên sau khi hoàn thành để tránh phát sinh chi phí ngoài dự kiến nhé.

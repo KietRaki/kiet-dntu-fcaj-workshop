@@ -49,6 +49,6 @@ pre: " <b> 4.2. </b> "
 - Buổi Fireside Chat giúp người tham dự có thêm góc nhìn về cách Cloud, AI và human creativity có thể kết hợp để tạo ra những sản phẩm và giải pháp mới.
 
 ### Bài học cá nhân
-- Buổi sự kiện giúp tôi hiểu rõ hơn về mối quan hệ giữa Cloud, AI và Software Development.
-- Tôi nhận thấy việc học Cloud không chỉ tập trung vào các dịch vụ AWS riêng lẻ mà còn cần hiểu cách chúng trở thành nền tảng cho AI applications, scalable systems và modern software development.
+- Buổi sự kiện giúp em hiểu rõ hơn về mối quan hệ giữa Cloud, AI và Software Development.
+- Em nhận thấy việc học Cloud không chỉ tập trung vào các dịch vụ AWS riêng lẻ mà còn cần hiểu cách chúng trở thành nền tảng cho AI applications, scalable systems và modern software development.
 - Đặc biệt, sự phát triển của Agentic AI cho thấy vai trò của developer đang thay đổi, từ việc chỉ viết code sang định hướng, kiểm tra và sử dụng AI để xây dựng hệ thống hiệu quả hơn.
