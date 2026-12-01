@@ -17,7 +17,8 @@ In this blog, I will share a lab that I completed with the goal of building a si
 In data processing systems, a common workflow is to receive data from an external source, validate and process the data and then store it in a system that applications can use. In this lab, I simulated a simple scenario where product data is provided as a CSV file.
 
 The architecture I built consists of four main components:
-<br>&emsp;&#8211; Amazon S3.
+
+&emsp;&#8211; Amazon S3.
 <br>&emsp;&#8211; AWS Lambda.
 <br>&emsp;&#8211; Amazon DynamoDB.
 <br>&emsp;&#8211; Amazon CloudWatch.
@@ -31,7 +32,7 @@ S3 is used to store the input file. When a CSV file is uploaded to a specific fo
 First, I created an S3 bucket to store the input data. Inside the bucket, I used the input/ folder to store the CSV files that needed to be processed. Using this prefix allowed me to control which files would trigger Lambda instead of allowing every object in the bucket to generate an event.
 
 The sample data file has the following structure:
-```
+```csv
 product_id,product_name,category,price,stock
 P001,Laptop Dell,Electronics,1200,15
 P002,Wireless Mouse,Accessories,25,100
@@ -62,7 +63,7 @@ One issue I encountered during the lab was that DynamoDB through boto3 does not 
 I did not want one invalid record to cause the entire CSV file import to fail. Therefore, I designed Lambda to validate each record individually. If **product_id** is missing, Lambda logs a warning and skips the record. Similarly, if the price cannot be converted to a **Decimal**, or the stock cannot be converted to an integer, the record is marked as **invalid**.
 
 For example, I created another CSV file with the following data:
-```
+```csv
 product_id,product_name,category,price,stock
 P011,Tablet,Electronics,500,35
 P012,Gaming Mouse,Accessories,55,70
@@ -83,7 +84,7 @@ One change I made after testing was to use `batch_writer()` during the file proc
 After validation is completed for each record, Lambda uses DynamoDB `batch_writer()` to write the data. I created a table named **products** and used **product_id** as the Partition Key.
 
 An item in DynamoDB looks like this:
-```
+```json
 {
     "product_id": "P011",
     "product_name": "Tablet",
@@ -110,7 +111,7 @@ For a valid record:
 ```[INFO] Successfully processed: P011```
 
 At the end of the processing, Lambda records a summary:
-```
+```txt
 ========== Processing Summary ==========
 [INFO] Total records: 8
 [INFO] Valid records: 4
@@ -135,7 +136,7 @@ During the lab, I encountered several practical issues.
 The first was an **AccessDenied** error when Lambda tried to read a file from S3. The cause was that the Lambda Execution Role did not have the `s3:GetObject` permission. After checking CloudWatch Logs and the IAM Role, I added the required permission for the appropriate S3 bucket and the `input/*` prefix.
 
 Next, I encountered the following error:
-```
+```txt
 TypeError: Float types are not supported.
 Use Decimal types instead.
 ```

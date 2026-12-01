@@ -37,7 +37,8 @@ Mình sử dụng Amazon Redshift Query Editor v2 để kết nối đến Data 
 Sau khi cấu hình lệnh COPY để nạp dữ liệu từ S3, mình kiểm tra kết quả và xác nhận bảng đã có đủ 155 bản ghi.
 
 Tiếp theo, mình thực hành các câu lệnh SQL để phân tích dữ liệu, chẳng hạn như:
-<br>&emsp;&#8211; Đếm số lượng sản phẩm theo từng nhóm Fresh, Canned, Frozen, Dried và Juice.
+
+&emsp;&#8211; Đếm số lượng sản phẩm theo từng nhóm Fresh, Canned, Frozen, Dried và Juice.
 <br>&emsp;&#8211; Tính giá bán trung bình, giá thấp nhất và giá cao nhất.
 <br>&emsp;&#8211; Tìm 10 sản phẩm có giá bán cao nhất.
 <br>&emsp;&#8211; So sánh giá giữa các hình thức sản phẩm.

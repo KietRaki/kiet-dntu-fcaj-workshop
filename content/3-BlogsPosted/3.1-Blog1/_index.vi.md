@@ -17,7 +17,8 @@ Trong bài viết này, mình sẽ chia sẻ một lab mà mình đã thực hi�
 Trong các hệ thống xử lý dữ liệu, một quy trình khá phổ biến là nhận dữ liệu từ một nguồn bên ngoài, kiểm tra và xử lý dữ liệu, sau đó lưu dữ liệu vào một hệ thống để ứng dụng có thể sử dụng. Với bài lab này, mình mô phỏng một tình huống đơn giản trong đó dữ liệu sản phẩm được cung cấp dưới dạng file CSV.
 
 Kiến trúc mình xây dựng gồm bốn thành phần chính:
-<br>&emsp;&#8211; Amazon S3.
+
+&emsp;&#8211; Amazon S3.
 <br>&emsp;&#8211; AWS Lambda.
 <br>&emsp;&#8211; Amazon DynamoDB.
 <br>&emsp;&#8211; Amazon CloudWatch.
@@ -31,7 +32,7 @@ S3 đóng vai trò lưu trữ file đầu vào. Khi file CSV được upload và
 Đầu tiên, mình tạo một S3 bucket để lưu trữ dữ liệu đầu vào. Trong bucket, mình sử dụng thư mục input/ để chứa các file CSV cần xử lý. Việc sử dụng prefix này giúp mình kiểm soát những file nào sẽ kích hoạt Lambda, thay vì để mọi object trong bucket đều tạo ra một sự kiện.
 
 File dữ liệu mẫu có cấu trúc như sau:
-```
+```csv
 product_id,product_name,category,price,stock
 P001,Laptop Dell,Electronics,1200,15
 P002,Wireless Mouse,Accessories,25,100
@@ -62,8 +63,7 @@ Một vấn đề mình gặp trong quá trình thực hiện là DynamoDB thôn
 Mình không muốn một record bị lỗi làm toàn bộ file CSV không thể import. Vì vậy, Lambda được thiết kế để kiểm tra từng record riêng biệt. Nếu **product_id** bị thiếu, Lambda sẽ ghi cảnh báo và bỏ qua record đó. Tương tự, nếu price không thể chuyển thành **Decimal**, hoặc stock không thể chuyển thành số nguyên, record cũng sẽ được đánh dấu là **invalid**.
 
 Ví dụ, tạo 1 file CSV có dữ liệu như sau:
-
-```
+```csv
 product_id,product_name,category,price,stock
 P011,Tablet,Electronics,500,35
 P012,Gaming Mouse,Accessories,55,70
@@ -84,7 +84,7 @@ Lambda sẽ xử lý từng dòng. P011, P012 và P013 là những record hợp 
 Sau khi validation hoàn tất cho từng record, Lambda sử dụng DynamoDB `batch_writer()` để ghi dữ liệu. Mình tạo một table có tên **products** và sử dụng **product_id** làm Partition Key.
 
 Một item trong DynamoDB có dạng:
-```
+```json
 {
     "product_id": "P011",
     "product_name": "Tablet",
@@ -111,7 +111,7 @@ Còn với record hợp lệ:
 ```[INFO] Successfully processed: P011```
 
 Cuối quá trình xử lý, Lambda ghi lại một summary:
-```
+```txt
 ========== Processing Summary ==========
 [INFO] Total records: 8
 [INFO] Valid records: 4
@@ -136,7 +136,7 @@ Trong quá trình làm lab, mình gặp một số lỗi khá thực tế.
 Đầu tiên là lỗi **AccessDenied** khi Lambda đọc file từ S3. Nguyên nhân là Lambda Execution Role chưa có quyền `s3:GetObject`. Sau khi kiểm tra CloudWatch Logs và IAM Role, mình thêm permission cho đúng S3 bucket và prefix `input/*`.
 
 Tiếp theo là lỗi:
-```
+```txt
 TypeError: Float types are not supported.
 Use Decimal types instead.
 ```

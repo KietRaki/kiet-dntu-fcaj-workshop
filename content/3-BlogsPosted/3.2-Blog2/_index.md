@@ -37,7 +37,8 @@ I used Amazon Redshift Query Editor v2 to connect to the Data Warehouse, create 
 After configuring the COPY command to load data from S3, I checked the result and confirmed the table had all 155 records.
 
 Next, I practiced SQL queries to analyze the data, such as:
-<br>&emsp;&#8211; Counting the number of products by category: Fresh, Canned, Frozen, Dried and Juice.
+
+&emsp;&#8211; Counting the number of products by category: Fresh, Canned, Frozen, Dried and Juice.
 <br>&emsp;&#8211; Calculating the average, minimum and maximum retail price.
 <br>&emsp;&#8211; Finding the top 10 most expensive products.
 <br>&emsp;&#8211; Comparing prices across different product forms.
