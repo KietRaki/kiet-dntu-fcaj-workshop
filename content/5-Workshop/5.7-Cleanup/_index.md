@@ -84,12 +84,26 @@ our team needs to confirm the ownership of resources that may be shared or may b
 
 These questions should be answered before deleting any of these resources.
 
-### Step 3. Run the script in dry-run mode
+### Step 3. Upload the script to AWS CloudShell
 
-First, we make the script executable and run it without `--confirm`:
+Download `rakibookery-cleanup.sh` using the **Download** button above, then upload it to AWS CloudShell.
+
+1. Open **AWS CloudShell** from the AWS Management Console toolbar (the terminal icon at the top right).
+
+2. In the CloudShell toolbar, choose **Actions → Upload file**, select `rakibookery-cleanup.sh`, and click **Upload**.
+
+3. Confirm the file is present and grant execute permission:
 
 ```bash
+ls -l rakibookery-cleanup.sh
 chmod +x rakibookery-cleanup.sh
+```
+
+### Step 4. Run the script in dry-run mode
+
+First, run the script without `--confirm`:
+
+```bash
 ./rakibookery-cleanup.sh \
   --backup-bucket rakibookery-archive-987989461846 \
   --include-extras \
@@ -98,7 +112,7 @@ chmod +x rakibookery-cleanup.sh
 
 In this mode, the script displays the actions it would perform but does not execute the deletion commands. we should review every `DRY-RUN:` message and compare it with the latest resource inventory.
 
-### Step 4. Execute the cleanup
+### Step 5. Execute the cleanup
 
 Only after checking the dry-run output, confirming the backup bucket, and reviewing the resources, can we run the script with `--confirm`:
 
@@ -114,11 +128,11 @@ The script also asks us to enter `DELETE-RAKIBOOKERY` before it proceeds.
 
 The `--delete-automated-backups` option should only be added if we have confirmed that the automated RDS backups are no longer needed.
 
-### Step 5. Review resources that need manual cleanup
+### Step 6. Review resources that need manual cleanup
 
 Some resources are intentionally not removed by the script. After confirming that they belong only to RakiBookery and are no longer needed, our team can review the related IAM roles and the Bedrock secret manually. The backup bucket should also be removed only after we have confirmed that the backup data is no longer required.
 
-### Step 6. Verify the cleanup
+### Step 7. Verify the cleanup
 
 After the script finishes, we should review the `Verification` output and check the AWS account again. our team can also open **Billing → Cost Explorer** a few days later to review charges related to NAT Gateway, Elastic IP, EBS, CloudFront, and S3.
 

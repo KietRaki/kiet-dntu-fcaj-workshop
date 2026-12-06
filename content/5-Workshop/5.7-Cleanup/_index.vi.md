@@ -84,12 +84,26 @@ Nhóm chúng em cần xác nhận thêm chủ sở hữu và mục đích sử d
 
 Chỉ nên xử lý các tài nguyên này sau khi đã xác nhận đầy đủ thông tin.
 
-### Bước 3. Chạy thử ở chế độ dry-run
+### Bước 3. Nhập file script vào AWS CloudShell
 
-Đầu tiên, nhóm chúng em cấp quyền thực thi cho script và chạy thử mà không có tham số `--confirm`:
+Tải `rakibookery-cleanup.sh` bằng nút **Download** ở phần mục tiêu phía trên, sau đó nhập file vào AWS CloudShell.
+
+1. Mở **AWS CloudShell** từ thanh công cụ AWS Management Console (biểu tượng terminal góc trên bên phải).
+
+2. Trên thanh công cụ của CloudShell, chọn **Actions → Upload file**, chọn file `rakibookery-cleanup.sh` vừa tải về và nhấn **Upload**.
+
+3. Xác nhận file đã có mặt và cấp quyền thực thi:
 
 ```bash
+ls -l rakibookery-cleanup.sh
 chmod +x rakibookery-cleanup.sh
+```
+
+### Bước 4. Chạy thử ở chế độ dry-run
+
+Chạy script mà không có tham số `--confirm`:
+
+```bash
 ./rakibookery-cleanup.sh \
   --backup-bucket rakibookery-archive-987989461846 \
   --include-extras \
@@ -98,7 +112,7 @@ chmod +x rakibookery-cleanup.sh
 
 Ở chế độ này, script chỉ hiển thị các thao tác dự kiến thực hiện và không chạy lệnh xóa. Nhóm chúng em cần đọc kỹ từng dòng `DRY-RUN:` và so sánh với danh sách tài nguyên mới nhất ở mục 1.
 
-### Bước 4. Thực hiện xóa tài nguyên
+### Bước 5. Thực hiện xóa tài nguyên
 
 Sau khi kiểm tra kết quả dry-run, xác nhận backup bucket và xem lại danh sách tài nguyên, nhóm chúng em mới chạy script với tham số `--confirm`:
 
@@ -114,11 +128,11 @@ Trước khi tiếp tục, script yêu cầu nhập `DELETE-RAKIBOOKERY` để x
 
 Tham số `--delete-automated-backups` chỉ nên được thêm vào khi đã chắc chắn không còn cần các bản sao lưu tự động của RDS.
 
-### Bước 5. Xử lý các tài nguyên còn lại thủ công
+### Bước 6. Xử lý các tài nguyên còn lại thủ công
 
 Một số tài nguyên được thiết kế để script không tự động xóa. Sau khi xác nhận chúng chỉ thuộc RakiBookery và không còn cần thiết, nhóm chúng em có thể kiểm tra và xử lý thủ công các IAM role liên quan cùng Bedrock secret. Backup bucket cũng chỉ nên xóa khi dữ liệu bên trong không còn cần sử dụng.
 
-### Bước 6. Kiểm tra kết quả
+### Bước 7. Kiểm tra kết quả
 
 Sau khi script chạy xong, nhóm chúng em cần xem phần `Verification` trong output và kiểm tra lại tài khoản AWS. Vài ngày sau, nhóm chúng em có thể vào **Billing → Cost Explorer** để theo dõi các khoản phí liên quan đến NAT Gateway, Elastic IP, EBS, CloudFront và S3.
 
