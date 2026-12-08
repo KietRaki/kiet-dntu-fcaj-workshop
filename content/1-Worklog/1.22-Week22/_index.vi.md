@@ -8,6 +8,9 @@ pre: " <b> 1.22. </b> "
 
 ### Mục tiêu tuần 22:
 
+* Thực hành lab để làm quen.
+* Thêm tính năng bản đồ cho chức năng cập nhật địa chỉ trong dự án RakiBookery.
+
 ### Các công việc đã làm trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |:---:|---|:---:|:---:|---|

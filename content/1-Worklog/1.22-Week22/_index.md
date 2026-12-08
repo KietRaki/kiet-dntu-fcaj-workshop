@@ -8,6 +8,9 @@ pre: " <b> 1.22. </b> "
 
 ### Week 22 Objectives:
 
+* Practice the lab for familiarization.
+* Add a map feature for the address update functionality in the RakiBookery project.
+
 ### Tasks completed this week:
 | Day | Task | Start Date | Completion Date | Reference Material |
 |:---:|---|:---:|:---:|---|
