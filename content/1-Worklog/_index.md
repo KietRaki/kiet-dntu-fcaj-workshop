@@ -21,3 +21,8 @@ In the internship program, I will explore and practice AWS services related to D
 | **Week 14:** [Week 14 tasks](1.14-week14/) | **Week 18:** [Week 18 tasks](1.18-week18/) | **Week 22:** [Week 22 tasks](1.22-week22/) |
 | **Week 15:** [Week 15 tasks](1.15-week15/) | **Week 19:** [Week 19 tasks](1.19-week19/) | **Week 23:** [Week 23 tasks](1.23-week23/) |
 | **Week 16:** [Week 16 tasks](1.16-week16/) | **Week 20:** [Week 20 tasks](1.20-week20/) | **Week 24:** [Week 24 tasks](1.24-week24/) |
+
+|  |
+|---|
+| **Week 25:** [Week 25 tasks](1.25-week25/) |
+|  |

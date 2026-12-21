@@ -21,3 +21,8 @@ Tại chương trình thực tập, em sẽ tìm hiểu và thực hành về c�
 | **Tuần 14:** [Công việc tuần 14](1.14-week14/) | **Tuần 18:** [Công việc tuần 18](1.18-week18/) | **Tuần 22:** [Công việc tuần 22](1.22-week22/) |
 | **Tuần 15:** [Công việc tuần 15](1.15-week15/) | **Tuần 19:** [Công việc tuần 19](1.19-week19/) | **Tuần 23:** [Công việc tuần 23](1.23-week23/) |
 | **Tuần 16:** [Công việc tuần 16](1.16-week16/) | **Tuần 20:** [Công việc tuần 20](1.20-week20/) | **Tuần 24:** [Công việc tuần 24](1.24-week24/) |
+
+|  |
+|---|
+| **Tuần 25:** [Công việc tuần 25](1.25-week25/) |
+|  |
