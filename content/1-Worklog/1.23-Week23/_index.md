@@ -8,6 +8,9 @@ pre: " <b> 1.23. </b> "
 
 ### Week 23 Objectives:
 
+* Practice disaster recovery with **AWS Elastic Disaster Recovery**.
+* Protect sensitive data using **Amazon Macie**.
+
 ### Tasks completed this week:
 | Day | Task | Start Date | Completion Date | Reference Material |
 |:---:|---|:---:|:---:|---|

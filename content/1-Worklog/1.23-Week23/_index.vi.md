@@ -8,6 +8,9 @@ pre: " <b> 1.23. </b> "
 
 ### Mục tiêu tuần 23:
 
+* Thực hành phục hồi sau thảm họa với **AWS Elastic Disaster Recovery**.
+* Bảo vệ dữ liệu nhạy cảm bằng **Amazon Macie**.
+
 ### Các công việc đã làm trong tuần này:
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 |:---:|---|:---:|:---:|---|
