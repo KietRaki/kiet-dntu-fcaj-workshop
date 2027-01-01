@@ -25,4 +25,4 @@ In the internship program, I will explore and practice AWS services related to D
 |  |
 |---|
 | **Week 25:** [Week 25 tasks](1.25-week25/) |
-|  |
+| **Week 26:** [Week 26 tasks](1.26-week26/) |
